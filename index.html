@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idea Helping Tools — With Your Critical Thinking | น้องเดียร์ (Nong Idea)</title>
+
+  <!-- Google Fonts: Prompt (Thai) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              200: '#FECACA',
+              500: '#EF4444',
+              600: '#DC2626',
+              700: '#B91C1C',
+              800: '#991B1B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Prompt', 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+
+    /* Smooth view transitions */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typing dots animation */
+    .typing-dot {
+      animation: typingBounce 1.4s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Playing-card / Tarot-inspired hover lift */
+    .topic-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .topic-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 32px -12px rgba(220, 38, 38, 0.16), 0 4px 12px -4px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Custom subtle scrollbar for chat */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-700">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-center group-hover:bg-brand-100 transition">
+            <!-- Friendly Light Bulb with Eyes SVG Mascot -->
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Glow Rays -->
+              <path d="M32 5V10M13 13L16.5 16.5M51 13L47.5 16.5M8 30H13M56 30H51" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- Bulb Glass -->
+              <path d="M22 44C22 40 16 36.5 16 28.5C16 19.8 23.2 13 32 13C40.8 13 48 19.8 48 28.5C48 36.5 42 40 42 44H22Z" fill="#FFFBEB" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Cute Eyes -->
+              <circle cx="26.5" cy="28" r="2.7" fill="#1E293B"/>
+              <circle cx="37.5" cy="28" r="2.7" fill="#1E293B"/>
+              <circle cx="27.4" cy="27" r="0.95" fill="#FFFFFF"/>
+              <circle cx="38.4" cy="27" r="0.95" fill="#FFFFFF"/>
+              <!-- Cheeks & Red Smile -->
+              <circle cx="22.5" cy="32" r="2.1" fill="#FECACA"/>
+              <circle cx="41.5" cy="32" r="2.1" fill="#FECACA"/>
+              <path d="M29 33.5C30.5 35.3 33.5 35.3 35 33.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Screw Base -->
+              <rect x="23" y="44" width="18" height="4.5" rx="2" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+              <rect x="25" y="48.5" width="14" height="4.5" rx="2" fill="#DC2626" stroke="#1E293B" stroke-width="2"/>
+              <path d="M28 53C29 55.5 35 55.5 36 53" fill="#1E293B"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Idea Helping Tools <span class="text-brand-600">| น้องเดียร์ (Nong Idea)</span>
+            </div>
+            <div class="text-[11px] text-slate-500 hidden sm:block">With Your Critical Thinking</div>
+          </div>
+        </button>
+
+        <!-- Nav Links -->
+        <nav class="flex items-center gap-1 sm:gap-2">
+          <button id="nav-home" onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+            หน้าแรก <span class="hidden md:inline text-slate-400 font-normal">(Home)</span>
+          </button>
+          <button id="nav-start" onclick="navigateTo('select')" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+            เริ่มคิดกับน้องเดียร์ <span class="hidden md:inline text-slate-400 font-normal">(Start)</span>
+          </button>
+          <button id="nav-progress" onclick="navigateTo('progress')" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+            <span>พัฒนาการของฉัน</span>
+            <span id="nav-session-count" class="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-700">3</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- ============================================================ -->
+    <!-- STEP 1: HOME / ACCESS WEBSITE VIEW                           -->
+    <!-- ============================================================ -->
+    <section id="view-home" class="view-section fade-in space-y-10">
+      <!-- Hero Section -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 lg:p-12 items-center">
+          <!-- Left Text -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+              AI ผู้ช่วยฝึกทักษะการคิดวิเคราะห์ (Critical Thinking Tool)
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight tracking-tight">
+              Idea Helping Tools<br />
+              <span class="text-brand-600">With Your Critical Thinking</span>
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              สวัสดีค่ะ! พบกับ <strong class="text-slate-900">“น้องเดียร์ (Nong Idea)”</strong> AI ที่ไม่ได้รีบเฉลยคำตอบให้คุณตรงๆ แต่จะช่วย <span class="text-brand-700 font-medium">ตั้งคำถามย้อนกลับ</span> เพื่อให้คุณได้ลองคิดวิเคราะห์ แลกเปลี่ยนมุมมอง และนำเสนอไอเดียที่สร้างสรรค์ด้วยตัวคุณเอง
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="navigateTo('select')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm hover:shadow transition active:scale-[0.99]">
+                <span>เริ่มต้นคิดกับน้องเดียร์</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <button onclick="navigateTo('progress')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-medium border border-slate-300 transition">
+                <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                <span>ดูพัฒนาการของฉัน</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Avatar & Intro Card -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-sm bg-slate-50 rounded-2xl border border-slate-200 p-6 text-center relative">
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-600">
+                AI Assistant
+              </div>
+              <!-- Friendly Light Bulb with Eyes Mascot SVG -->
+              <div class="w-28 h-28 mx-auto mb-4 rounded-full bg-white border-2 border-brand-200 shadow-sm flex items-center justify-center">
+                <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Glow Rays -->
+                  <path d="M32 4V9.5M12.5 12.5L16.5 16.5M51.5 12.5L47.5 16.5M7 30H12.5M57 30H51.5" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>
+                  <!-- Bulb Glass -->
+                  <path d="M22 44C22 39.8 16 36.2 16 28.2C16 19.5 23.2 13 32 13C40.8 13 48 19.5 48 28.2C48 36.2 42 39.8 42 44H22Z" fill="#FFFBEB" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                  <!-- Subtle Inner Highlight -->
+                  <path d="M21.5 24.5C22.2 21 24.8 18.4 28.2 17.5" stroke="#FECACA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Cute Eyes -->
+                  <circle cx="26.5" cy="28.5" r="2.9" fill="#1E293B"/>
+                  <circle cx="37.5" cy="28.5" r="2.9" fill="#1E293B"/>
+                  <circle cx="27.5" cy="27.4" r="1.05" fill="#FFFFFF"/>
+                  <circle cx="38.5" cy="27.4" r="1.05" fill="#FFFFFF"/>
+                  <!-- Cheeks -->
+                  <circle cx="22" cy="32.5" r="2.3" fill="#FECACA" opacity="0.9"/>
+                  <circle cx="42" cy="32.5" r="2.3" fill="#FECACA" opacity="0.9"/>
+                  <!-- Red Smile -->
+                  <path d="M29 34C30.5 36 33.5 36 35 34" stroke="#DC2626" stroke-width="2.3" stroke-linecap="round"/>
+                  <!-- Screw Base -->
+                  <rect x="23" y="44" width="18" height="4.5" rx="2" fill="#E2E8F0" stroke="#1E293B" stroke-width="2.2"/>
+                  <rect x="25" y="48.5" width="14" height="4.5" rx="2" fill="#DC2626" stroke="#1E293B" stroke-width="2.2"/>
+                  <path d="M28 53C29.2 55.8 34.8 55.8 36 53" fill="#1E293B"/>
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900">สวัสดีค่ะ น้องเดียร์ (Nong Idea) ค่ะ!</h2>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                “เพียงเลือกการ์ดหมวดหมู่ที่สนใจ แล้วพิมพ์คำถามในกล่องแชท เดียร์จะชวนคุณคิดวิเคราะห์ทีละขั้น พร้อมคำใบ้และคำแนะนำแบบเจาะลึกค่ะ”
+              </p>
+              <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-3 gap-2 text-xs">
+                <div class="bg-white rounded-xl p-2 border border-slate-100">
+                  <div class="font-bold text-brand-600">คิดก่อน</div>
+                  <div class="text-slate-500 text-[11px]">Think First</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-100">
+                  <div class="font-bold text-brand-600">ถามต่อยอด</div>
+                  <div class="text-slate-500 text-[11px]">AI Question</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-100">
+                  <div class="font-bold text-brand-600">สรุปผล</div>
+                  <div class="text-slate-500 text-[11px]">AI Feedback</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Visual Onboarding Guide -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">วิธีใช้งาน น้องเดียร์ (Nong Idea)</h2>
+            <p class="text-sm text-slate-500">4 ขั้นตอนง่ายๆ ในการฝึกทักษะการคิดวิเคราะห์แทนการขอคำตอบสำเร็จรูป</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 relative">
+            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 font-bold flex items-center justify-center mb-3 border border-brand-100">1</div>
+            <h3 class="font-semibold text-slate-900">เลือกหมวดหมู่บนการ์ด</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">เลือกการ์ดหมวดหมู่คำถามที่ต้องการ (ความรู้เรื่องทั่วไป, ช่วยเหลืองาน/วิชาการ, หรืออื่นๆ โปรดระบุ)</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 relative">
+            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 font-bold flex items-center justify-center mb-3 border border-brand-100">2</div>
+            <h3 class="font-semibold text-slate-900">พิมพ์คำถามและลองคิดก่อน</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">พิมพ์ปัญหาในกล่องแชท จากนั้นลองเสนอความคิดเห็นหรือคำตอบเบื้องต้นของตัวเองก่อนเริ่มใช้ AI</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 relative">
+            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 font-bold flex items-center justify-center mb-3 border border-brand-100">3</div>
+            <h3 class="font-semibold text-slate-900">ตอบคำถามเจาะลึก &amp; ขอคำใบ้</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">น้องเดียร์จะตั้งคำถามกระตุ้นความคิด หากคิดไม่ออกสามารถกดปุ่มขอ “คำใบ้ (Hint)” เพื่อต่อยอดได้</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 relative">
+            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 font-bold flex items-center justify-center mb-3 border border-brand-100">4</div>
+            <h3 class="font-semibold text-slate-900">รับ AI Feedback &amp; ประเมิน 5 ดาว</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">รับคำตอบฉบับสมบูรณ์ จุดแข็ง จุดที่ควรพัฒนา ประเมินผล 5 ดาว และบันทึกติดตามพัฒนาการ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Community 5-Star Rating & Statistics Widget -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-600">Community Feedback</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">สถิติความพึงพอใจจากผู้ใช้งานจริง</h2>
+            <p class="text-sm text-slate-500">อัปเดตอัตโนมัติเมื่อคุณประเมิน 5 ดาวในขั้นตอนสรุปผล (Step 8)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-800 font-medium">
+              <span>✓ 96% รู้สึกได้ฝึกคิดวิเคราะห์มากขึ้น</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+              <svg class="w-4 h-4 text-brand-600" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/></svg>
+              <span>ผู้ร่วมฝึกคิดทั้งหมด: <strong id="stat-total-thinkers" class="text-slate-900">128</strong> คน</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Average Score -->
+          <div class="md:col-span-4 text-center md:border-r border-slate-100 md:pr-6">
+            <div class="flex items-baseline justify-center gap-1">
+              <span id="stat-avg-rating" class="text-5xl font-bold text-slate-900">4.9</span>
+              <span class="text-lg text-slate-400 font-medium">/ 5.0</span>
+            </div>
+            <div id="stat-avg-stars" class="flex items-center justify-center gap-1 my-2 text-amber-400">
+              <!-- Stars injected by JS -->
+            </div>
+            <div class="text-sm text-slate-500">จากทั้งหมด <span id="stat-total-reviews" class="font-semibold text-slate-700">128</span> การประเมิน</div>
+          </div>
+
+          <!-- Star Distribution Bars -->
+          <div id="stat-distribution-bars" class="md:col-span-8 space-y-2.5">
+            <!-- Distribution bars injected by JS -->
+          </div>
+        </div>
+
+        <!-- Recent Community Reviews -->
+        <div class="pt-4 border-t border-slate-100">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">ความคิดเห็นล่าสุดจากผู้ใช้งาน</div>
+          <div id="recent-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Reviews injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- STEP 2: SELECT TOPIC (3 STYLIZED PLAYING/TAROT CARDS)        -->
+    <!-- ============================================================ -->
+    <section id="view-select" class="view-section hidden fade-in space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold border border-brand-100">
+          Step 2: Select Topic
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">เลือกการ์ดหมวดหมู่ที่ต้องการชวนน้องเดียร์คิด</h2>
+        <p class="text-sm sm:text-base text-slate-500">
+          เลือก 1 ใน 3 หมวดหมู่ด้านล่าง เพื่อให้น้องเดียร์ปรับแนวทางการตั้งคำถามและคำใบ้ให้เหมาะกับเรื่องของคุณ
+        </p>
+      </div>
+
+      <!-- 3 Playing-Card / Tarot-Inspired Interactive Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <!-- Card 1 (Ace / #01): General Knowledge -->
+        <button onclick="selectCategory('general')" id="card-general" class="topic-card group text-left bg-white rounded-3xl border-2 border-slate-200 hover:border-brand-500 p-6 sm:p-7 relative flex flex-col justify-between min-h-[310px] focus:outline-none">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-bold tracking-widest text-brand-600 uppercase">Card #01 • ACE</span>
+            <span class="w-8 h-8 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 font-bold text-sm">
+              ♦
+            </span>
+          </div>
+
+          <div class="my-6 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition">ความรู้เรื่องทั่วไป</h3>
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">General Knowledge</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ตั้งคำถามเรื่องรอบตัว จินตนาการ สังคม หรือเรื่องสนุกๆ เช่น “ถ้าอาจารย์กวางกลายเป็นซูเปอร์ฮีโร่ จะมีพลังพิเศษอะไร?”
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-sm font-semibold text-brand-600">
+            <span>เลือกหมวดหมู่นี้</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </button>
+
+        <!-- Card 2 (King / #02): Work & Academic Help -->
+        <button onclick="selectCategory('work')" id="card-work" class="topic-card group text-left bg-white rounded-3xl border-2 border-slate-200 hover:border-brand-500 p-6 sm:p-7 relative flex flex-col justify-between min-h-[310px] focus:outline-none">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-bold tracking-widest text-brand-600 uppercase">Card #02 • KING</span>
+            <span class="w-8 h-8 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 font-bold text-sm">
+              ♠
+            </span>
+          </div>
+
+          <div class="my-6 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition">ช่วยเหลืองาน / วิชาการ</h3>
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">Work &amp; Academic Help</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              วิเคราะห์ประเด็นวิชาการ ทำรายงาน โครงงาน หรือหัวข้อการสื่อสารผ่านสื่อสังคมออนไลน์อย่างมีหลักการ
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-sm font-semibold text-brand-600">
+            <span>เลือกหมวดหมู่นี้</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </button>
+
+        <!-- Card 3 (Joker / #03): Other (Specify) -->
+        <div id="card-other" onclick="focusOtherCard()" class="topic-card group text-left bg-white rounded-3xl border-2 border-slate-200 hover:border-brand-500 p-6 sm:p-7 relative flex flex-col justify-between min-h-[310px] cursor-pointer">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-bold tracking-widest text-brand-600 uppercase">Card #03 • JOKER</span>
+            <span class="w-8 h-8 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 font-bold text-sm">
+              ✦
+            </span>
+          </div>
+
+          <div class="my-5 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition">อื่นๆ โปรดระบุ...</h3>
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">Other - Please Specify</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              มีหัวข้อเฉพาะทาง งานอดิเรก หรือปัญหาส่วนตัวที่อยากลองวิเคราะห์? ระบุหมวดหมู่ของคุณเองได้เลย
+            </p>
+
+            <!-- Inline Custom Topic Input Field -->
+            <div id="other-input-wrapper" class="hidden pt-2 space-y-2.5 fade-in" onclick="event.stopPropagation()">
+              <input id="other-topic-input" type="text" placeholder="เช่น การบริหารเวลาเรียน, ออกแบบโครงงาน..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmOtherCategory();}" />
+              <button onclick="confirmOtherCategory()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">
+                เริ่มคุยกับน้องเดียร์ในหัวข้อนี้
+              </button>
+            </div>
+          </div>
+
+          <div id="other-card-footer" class="flex items-center justify-between pt-4 border-t border-slate-100 text-sm font-semibold text-brand-600">
+            <span>คลิกเพื่อระบุหมวดหมู่</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- STEPS 3–7: SOCRATIC CHAT WORKSPACE                           -->
+    <!-- ============================================================ -->
+    <section id="view-chat" class="view-section hidden fade-in space-y-5">
+      <!-- Top Horizontal 5-Stage Progress Stepper -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500">หมวดหมู่ที่เลือก:</span>
+            <span id="chat-category-badge" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-100 text-xs font-semibold">ความรู้เรื่องทั่วไป</span>
+          </div>
+          <button onclick="navigateTo('select')" class="text-xs text-slate-500 hover:text-brand-600 font-medium underline underline-offset-2">
+            เปลี่ยนหมวดหมู่
+          </button>
+        </div>
+
+        <!-- 5-Stage Stepper -->
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+          <div id="stepper-1" class="stepper-item rounded-xl p-2 text-center border text-[11px] sm:text-xs font-medium transition">
+            <div class="font-bold">1</div>
+            <div class="truncate">ตั้งคำถาม</div>
+          </div>
+          <div id="stepper-2" class="stepper-item rounded-xl p-2 text-center border text-[11px] sm:text-xs font-medium transition">
+            <div class="font-bold">2</div>
+            <div class="truncate">Think First</div>
+          </div>
+          <div id="stepper-3" class="stepper-item rounded-xl p-2 text-center border text-[11px] sm:text-xs font-medium transition">
+            <div class="font-bold">3</div>
+            <div class="truncate">AI Questioning</div>
+          </div>
+          <div id="stepper-4" class="stepper-item rounded-xl p-2 text-center border text-[11px] sm:text-xs font-medium transition">
+            <div class="font-bold">4</div>
+            <div class="truncate">Hint &amp; Develop</div>
+          </div>
+          <div id="stepper-5" class="stepper-item rounded-xl p-2 text-center border text-[11px] sm:text-xs font-medium transition">
+            <div class="font-bold">5</div>
+            <div class="truncate">AI Feedback</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Chat Container -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden" style="min-height: 550px; max-height: 76vh;">
+        <!-- Chat Header -->
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-white border border-brand-200 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 5V10M13 13L16.5 16.5M51 13L47.5 16.5" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+                <path d="M22 44C22 40 16 36.5 16 28.5C16 19.8 23.2 13 32 13C40.8 13 48 19.8 48 28.5C48 36.5 42 40 42 44H22Z" fill="#FFFBEB" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="26.5" cy="28" r="2.8" fill="#1E293B"/>
+                <circle cx="37.5" cy="28" r="2.8" fill="#1E293B"/>
+                <path d="M29 33.5C30.5 35.3 33.5 35.3 35 33.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="23" y="44" width="18" height="4.5" rx="2" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+                <rect x="25" y="48.5" width="14" height="4.5" rx="2" fill="#DC2626" stroke="#1E293B" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                น้องเดียร์ (Nong Idea)
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+              <div id="chat-stage-subtitle" class="text-xs text-slate-500">พร้อมรับฟังคำถามของคุณแล้วค่ะ</div>
+            </div>
+          </div>
+          <div id="hint-counter-badge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
+            คำใบ้ที่ใช้: <span id="hints-used-count">0</span>
+          </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto chat-scroll p-4 sm:p-6 space-y-4 bg-white">
+          <!-- Messages injected dynamically -->
+        </div>
+
+        <!-- Demo Scenario Chips Bar (Visible in Stage 0: asking original question) -->
+        <div id="demo-prompts-bar" class="px-4 sm:px-6 py-3 bg-slate-50/90 border-t border-slate-100">
+          <div class="text-xs font-semibold text-slate-500 mb-2">ตัวอย่างคำถามสาธิต (Demo Scenario — คลิกเพื่อเลือกทันที):</div>
+          <div id="demo-prompts-list" class="flex flex-wrap gap-2">
+            <!-- Chips injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Chat Input Area -->
+        <div id="chat-input-bar" class="p-4 bg-slate-50 border-t border-slate-200 space-y-2.5">
+          <!-- Action Helper Row: Hint Button + Demo Auto-Fill Button -->
+          <div id="helper-action-row" class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Left: Hint button (Visible during Questioning / Develop stages) -->
+            <div id="hint-btn-wrapper" class="hidden">
+              <button id="btn-request-hint" type="button" onclick="requestHint()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition active:scale-95">
+                <span>💡 ขอคำใบ้จากน้องเดียร์ (Hint)</span>
+              </button>
+            </div>
+            <div id="hint-placeholder-text" class="text-xs text-slate-400">
+              พิมพ์คำถามหรือแนวคิดของคุณด้านล่างได้เลยค่ะ
+            </div>
+
+            <!-- Right: Presenter Demo Auto-Fill Button -->
+            <button id="btn-demo-autofill" type="button" onclick="autoFillDemoStep()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold shadow-2xs transition active:scale-95 ml-auto">
+              <span>✨ เติมคำตอบตัวอย่าง (Demo Auto-Fill)</span>
+            </button>
+          </div>
+
+          <!-- Textarea + Send -->
+          <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex items-end gap-2.5">
+            <textarea id="chat-input" rows="2" placeholder="พิมพ์คำถามหรือปัญหาที่คุณอยากชวนน้องเดียร์คิด..." class="flex-1 resize-none rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition" onkeydown="handleInputKeydown(event)"></textarea>
+            <button id="btn-send-chat" type="submit" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-1.5 active:scale-95">
+              <span>ส่ง</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 7 Completed Footer CTA -->
+        <div id="chat-complete-bar" class="hidden p-4 bg-brand-50 border-t border-brand-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-sm text-brand-900 font-medium">
+            เก่งมากเลยค่ะ! คุณผ่านการคิดวิเคราะห์ครบทุกขั้นตอนแล้ว ไปสรุปและประเมินผล 5 ดาวกันต่อเลย
+          </div>
+          <button onclick="openReflectionView()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+            ไปหน้าสรุปและประเมินผล (Step 8) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- STEP 8: FINAL REFLECTION & 5-STAR RATING                     -->
+    <!-- ============================================================ -->
+    <section id="view-reflection" class="view-section hidden fade-in max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold border border-brand-100">
+            Step 8: Final Reflection
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">สรุปสิ่งที่ได้เรียนรู้ &amp; ประเมินน้องเดียร์</h2>
+          <p class="text-sm text-slate-500">
+            สิ่งที่เว็บไซต์ทำให้เป็นประโยชน์ไหม และรู้สึกได้ใช้ทักษะคิดวิเคราะห์แทนการถามตรงๆ หรือเปล่า?
+          </p>
+        </div>
+
+        <!-- Interactive 5-Star Rating -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 text-center space-y-3">
+          <div class="text-sm font-semibold text-slate-700">ให้คะแนนประสบการณ์การฝึกคิดวิเคราะห์ครั้งนี้</div>
+          <div id="star-selector" class="flex items-center justify-center gap-2">
+            <button type="button" data-star="1" onclick="setRating(1)" onmouseenter="hoverRating(1)" onmouseleave="resetHoverRating()" class="star-btn p-1 focus:outline-none transition transform hover:scale-110">
+              <svg class="w-10 h-10 text-slate-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </button>
+            <button type="button" data-star="2" onclick="setRating(2)" onmouseenter="hoverRating(2)" onmouseleave="resetHoverRating()" class="star-btn p-1 focus:outline-none transition transform hover:scale-110">
+              <svg class="w-10 h-10 text-slate-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </button>
+            <button type="button" data-star="3" onclick="setRating(3)" onmouseenter="hoverRating(3)" onmouseleave="resetHoverRating()" class="star-btn p-1 focus:outline-none transition transform hover:scale-110">
+              <svg class="w-10 h-10 text-slate-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </button>
+            <button type="button" data-star="4" onclick="setRating(4)" onmouseenter="hoverRating(4)" onmouseleave="resetHoverRating()" class="star-btn p-1 focus:outline-none transition transform hover:scale-110">
+              <svg class="w-10 h-10 text-slate-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </button>
+            <button type="button" data-star="5" onclick="setRating(5)" onmouseenter="hoverRating(5)" onmouseleave="resetHoverRating()" class="star-btn p-1 focus:outline-none transition transform hover:scale-110">
+              <svg class="w-10 h-10 text-slate-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </button>
+          </div>
+          <div id="rating-label" class="text-xs font-medium text-brand-600 h-4">กรุณาเลือกจำนวนดาว (1 - 5 ดาว)</div>
+        </div>
+
+        <!-- Reflection Text Box -->
+        <div class="space-y-2">
+          <label for="reflection-text" class="block text-sm font-semibold text-slate-800">
+            สรุปสิ่งที่คุณได้เรียนรู้จากการคิดวิเคราะห์ครั้งนี้ (ไม่บังคับ)
+          </label>
+          <textarea id="reflection-text" rows="4" placeholder="เช่น ได้ฝึกมองปัญหาหลายมุมมากขึ้น ก่อนที่จะรีบหาคำตอบสำเร็จรูป..." class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none"></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+          <button onclick="navigateTo('chat')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-600 font-medium text-sm border border-slate-300 transition">
+            ย้อนกลับไปดูแชท
+          </button>
+          <button onclick="submitReflection()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+            บันทึกผลงานและดูพัฒนาการ (Step 9)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- STEP 9: SAVE & TRACK PROGRESS DASHBOARD                      -->
+    <!-- ============================================================ -->
+    <section id="view-progress" class="view-section hidden fade-in space-y-8">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold border border-brand-100 mb-1.5">
+            Step 9: Save &amp; Track Progress
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">พัฒนาการด้านการคิดวิเคราะห์ของฉัน</h2>
+          <p class="text-sm text-slate-500">ติดตามสถิติ ผลงานที่บันทึกไว้ และการเติบโตของทักษะ Critical Thinking</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateTo('select')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+            + เริ่มคิดไอเดียใหม่
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-medium text-slate-500">จำนวนครั้งที่ฝึกคิดทั้งหมด</div>
+          <div id="kpi-total-sessions" class="text-3xl font-bold text-slate-900 mt-1">3</div>
+          <div class="text-[11px] text-emerald-600 font-medium mt-1">บันทึกครบทุกขั้นตอน</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-medium text-slate-500">คะแนนทักษะคิดวิเคราะห์เฉลี่ย</div>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span id="kpi-avg-score" class="text-3xl font-bold text-brand-600">89</span>
+            <span class="text-sm text-slate-400">/ 100</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">วิเคราะห์ + สร้างสรรค์ + เชื่อมโยง</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-medium text-slate-500">จำนวนคำใบ้ที่ใช้ทั้งหมด</div>
+          <div id="kpi-total-hints" class="text-3xl font-bold text-slate-900 mt-1">2</div>
+          <div class="text-[11px] text-slate-500 mt-1">ใช้คำใบ้เฉพาะจุดที่ต้องการต่อยอด</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-medium text-slate-500">หมวดหมู่ยอดนิยมของคุณ</div>
+          <div id="kpi-top-category" class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5 truncate">ช่วยเหลืองาน / วิชาการ</div>
+          <div class="text-[11px] text-brand-600 font-medium mt-1">ฝึกวิเคราะห์ต่อเนื่อง</div>
+        </div>
+      </div>
+
+      <!-- Critical Thinking Progression Chart (Lightweight SVG) -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">กราฟพัฒนาการคะแนนการคิดวิเคราะห์ (Critical Thinking Growth)</h3>
+            <p class="text-xs text-slate-500">เปรียบเทียบคะแนนรวมในแต่ละครั้งที่คุณฝึกคิดกับน้องเดียร์</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-semibold">คะแนนเต็ม 100</span>
+        </div>
+        <div id="progress-chart-container" class="w-full overflow-x-auto">
+          <!-- SVG Chart injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Saved Sessions List -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900">บันทึกผลงานและประวัติการฝึกคิด (Saved Sessions)</h3>
+          <span class="text-xs text-slate-500">คลิกที่การ์ดเพื่อดูประวัติแชทและ AI Feedback</span>
+        </div>
+        <div id="saved-sessions-list" class="space-y-3">
+          <!-- Session cards injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Reset Mock Data Control -->
+      <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div>ข้อมูลทั้งหมดถูกจัดเก็บในเบราว์เซอร์ของคุณ (localStorage) สำหรับการสาธิต</div>
+        <div id="reset-controls" class="flex items-center gap-2">
+          <button id="btn-reset-init" onclick="showResetConfirm()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 font-medium transition">
+            รีเซ็ตข้อมูลตัวอย่าง (Reset Mock Data)
+          </button>
+          <div id="reset-confirm-box" class="hidden flex items-center gap-2 bg-brand-50 border border-brand-200 px-3 py-1.5 rounded-xl">
+            <span class="text-brand-700 font-medium">ยืนยันรีเซ็ตข้อมูลตัวอย่าง?</span>
+            <button onclick="confirmResetMockData()" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-semibold hover:bg-brand-700">ใช่, รีเซ็ต</button>
+            <button onclick="cancelResetConfirm()" class="px-2.5 py-1 rounded-lg bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">ยกเลิก</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>© 2026 <strong>Idea Helping Tools — With Your Critical Thinking</strong> (School Demo Project)</div>
+      <div>Powered by น้องเดียร์ (Nong Idea) • ออกแบบเพื่อส่งเสริมทักษะการคิดวิเคราะห์</div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /******************************************************************
+     * 1. SCRIPTED SCENARIOS & MOCK DATA
+     ******************************************************************/
+    const STORAGE_KEY_SESSIONS = 'nongdear_idea_sessions_v2';
+    const STORAGE_KEY_COMMUNITY = 'nongdear_idea_community_v2';
+
+    // Exact Scripted Scenarios provided by User
+    const SCRIPTED_SCENARIOS = {
+      // Scenario A: หัวข้อความรู้ทั่วไป (อาจารย์กวางซูเปอร์ฮีโร่)
+      gwangHero: {
+        id: 'gwangHero',
+        categoryKey: 'general',
+        question: 'ถ้าอาจารย์กวางกลายเป็นซูเปอร์ฮีโร่ อาจารย์กวางจะมีพลังพิเศษอะไร?',
+        thinkFirstAI: `โอ้โห! คำถามนี้น่าสนุกมากเลยค่ะ 555 😄<br>แต่ก่อนที่เดียร์จะตั้งชื่อพลังให้อาจารย์กวาง ขอถามคุณก่อนนะว่า....<br><strong>คุณคิดว่าอาจารย์กวางมีความสามารถหรือบุคลิกอะไรที่โดดเด่นที่สุด?</strong><br>ลองนึกถึงเวลาอาจารย์สอนในห้องเรียนดูสิ!`,
+        sampleThinkFirstUser: 'อาจารย์กวางเก่งเรื่องการจับผิดงานนักศึกษามากค่ะ ต่อให้เราคิดว่าทำดีแล้ว อาจารย์ก็ยังหาจุดที่ต้องแก้ได้ตลอด',
+        questioningAI: `5555 ถ้าอย่างนั้นเดียร์เริ่มเห็นแววซูเปอร์ฮีโร่แล้วค่ะ<br>แล้วถ้าอาจารย์กวางมีพลังนั้นจริง ๆ จะตั้งชื่อว่าอะไรดี? เช่น<br><ol class="list-decimal pl-5 my-2 space-y-1 text-slate-700"><li><strong>สายตาพิฆาต</strong> ตรวจเจอทุกจุดผิดใน 3 วินาที</li><li><strong>เรดาร์จับงานไม่สมบูรณ์</strong> มองทะลุทุกหน้ากระดาษ</li><li><strong>พลังย้อนเวลา</strong> ส่งงานกลับไปแก้ไขได้ไม่รู้จบ</li></ol>หรือคุณมีชื่อพลังที่สร้างสรรค์กว่านี้ไหม?`,
+        hintText: 'ลองเอาบุคลิกของอาจารย์มาผสมกับพลังของซูเปอร์ฮีโร่ดูนะคะ รับรองว่าต้องได้ชื่อพลังที่ทั้งฮาและน่ารักแน่นอน!',
+        sampleDevelopUser: "ขอตั้งชื่อพลังว่า 'สายตาเลเซอร์ตรวจงานเป๊ะ 360 องศา' ค่ะ เพราะอาจารย์มองเห็นจุดที่ต้องแก้ได้รอบด้านเหมือนสแกนด้วยเลเซอร์!",
+        finalFeedback: {
+          titleSummary: "จากไอเดียของคุณ เดียร์ขอตั้งชื่อพลังพิเศษให้อาจารย์กวางว่า... 'Professor Gwang: The Master of Perfect Work!'",
+          framework: "พลังพิเศษคือสายตาที่สามารถตรวจพบจุดที่ควรปรับปรุงในผลงานได้อย่างแม่นยำ แม้นักศึกษาจะตรวจทานมาแล้วถึง 10 รอบก็ตาม!",
+          strengths: "นำลักษณะเด่นของอาจารย์มาสร้างเป็นคาแรกเตอร์ได้อย่างสร้างสรรค์และมีอารมณ์ขัน",
+          improve: "สามารถเพิ่มรายละเอียดเรื่องจุดอ่อนหรือเงื่อนไขการใช้พลัง เพื่อให้คาแรกเตอร์ซูเปอร์ฮีโร่มีมิติมากยิ่งขึ้น",
+          nextSteps: "ลองออกแบบโลโก้หรือคติประจำตัวของซูเปอร์ฮีโร่อาจารย์กวางเพิ่มเติมดูนะคะ",
+          scores: { analysis: 88, creativity: 95, reasoning: 89, total: 91 }
+        }
+      },
+
+      // Scenario B: หัวข้อวิชาการ (การสื่อสารผ่านสื่อสังคมออนไลน์)
+      socialComm: {
+        id: 'socialComm',
+        categoryKey: 'work',
+        question: 'การสื่อสารผ่านสื่อสังคมออนไลน์ส่งผลต่อความสัมพันธ์ระหว่างบุคคลอย่างไรบ้าง?',
+        thinkFirstAI: `เป็นคำถามที่น่าสนใจมากเลยค่ะ!<br>การสื่อสารผ่านสื่อสังคมออนไลน์เป็นส่วนหนึ่งของชีวิตประจำวัน และมีอิทธิพลต่อการสร้างความสัมพันธ์ระหว่างบุคคลในหลายด้าน แต่ก่อนที่เดียร์จะอธิบาย อยากชวนคุณลองคิดดูก่อนนะคะ<br><strong>คุณคิดว่าการสื่อสารผ่านช่องทางออนไลน์ทำให้คนเราสนิทกันมากขึ้น หรือทำให้ความสัมพันธ์ห่างเหินกันมากขึ้น เพราะอะไร?</strong>`,
+        sampleThinkFirstUser: 'หนูคิดว่าทำให้สนิทกันมากขึ้นค่ะ เพราะสามารถติดต่อกันได้ตลอดเวลา แม้จะอยู่ไกลกัน แต่บางครั้งก็อาจทำให้คนไม่ค่อยพูดคุยกันต่อหน้า',
+        questioningAI: `เดียร์เห็นว่าคุณเริ่มมองเห็นทั้งสองด้านของการสื่อสารออนไลน์แล้วค่ะ<br>งั้นเดียร์ขอถามต่ออีกนิดนะคะ<br><ol class="list-decimal pl-5 my-2 space-y-1 text-slate-700"><li>คุณคิดว่าการพิมพ์ข้อความสามารถถ่ายทอดอารมณ์และความรู้สึกได้ครบถ้วนเท่ากับการพูดคุยต่อหน้าหรือไม่?</li><li>หากเกิดความเข้าใจผิดจากข้อความที่ไม่มีน้ำเสียงหรือสีหน้า คุณคิดว่าผู้ส่งและผู้รับควรมีวิธีจัดการอย่างไร?</li><li>ในมุมมองของคุณ การสื่อสารแบบออนไลน์และการสื่อสารแบบเผชิญหน้า ควรมีความสมดุลอย่างไร?</li></ol>`,
+        sampleDevelopRound1User: 'หนูคิดว่าข้อความอาจถ่ายทอดอารมณ์ได้ไม่ครบถ้วน เพราะเราไม่เห็นสีหน้าหรือได้ยินน้ำเสียง ถ้าเกิดความเข้าใจผิดก็ควรโทรคุยหรือพูดคุยกันตรง ๆ และควรใช้ทั้งสองรูปแบบควบคู่กันค่ะ',
+        hintText: 'ลองพิจารณาแนวคิดเรื่องการสื่อสารด้วยวัจนภาษาและอวัจนภาษา เช่น คำพูด น้ำเสียง สีหน้า และท่าทาง ว่าสิ่งเหล่านี้มีผลต่อการตีความสารอย่างไรบ้างนะคะ',
+        sampleDevelopUser: 'จากคำใบ้ หนูคิดว่าการสื่อสารที่ดีควรมีทั้งเนื้อหาของข้อความและการแสดงออกทางอารมณ์ประกอบกัน เพราะจะช่วยให้ผู้รับเข้าใจเจตนาของผู้ส่งได้ดีขึ้นค่ะ',
+        finalFeedback: {
+          titleSummary: "เก่งมากเลยค่ะ! จากการวิเคราะห์ของคุณ เดียร์ขอสรุปและเพิ่มเติมความรู้ทางวิชาการ ดังนี้ค่ะ",
+          framework: "การสื่อสารผ่านสื่อสังคมออนไลน์ส่งผลต่อความสัมพันธ์ระหว่างบุคคลทั้งในเชิงบวกและเชิงลบ โดยมีข้อดีคือช่วยลดข้อจำกัดด้านระยะทาง เพิ่มความสะดวกในการติดต่อ และทำให้ผู้คนรักษาความสัมพันธ์ได้อย่างต่อเนื่อง อย่างไรก็ตาม การสื่อสารผ่านข้อความอาจทำให้ขาดองค์ประกอบด้านอวัจนภาษา เช่น น้ำเสียง สีหน้า และท่าทาง ซึ่งอาจนำไปสู่ความเข้าใจผิดได้ ดังนั้น การเลือกใช้ช่องทางการสื่อสารให้เหมาะสมกับสถานการณ์จึงเป็นสิ่งสำคัญ",
+          strengths: "สามารถวิเคราะห์ข้อดีและข้อจำกัดของการสื่อสารออนไลน์ได้อย่างสมดุล",
+          improve: "ควรเชื่อมโยงความคิดเห็นกับแนวคิดทางทฤษฎีการสื่อสารเพื่อเพิ่มความน่าเชื่อถือทางวิชาการ",
+          nextSteps: "ศึกษาทฤษฎีการสื่อสารระหว่างบุคคล (Interpersonal Communication) และบทบาทของอวัจนภาษาในการสื่อสาร",
+          scores: { analysis: 92, creativity: 86, reasoning: 93, total: 90 }
+        }
+      }
+    };
+
+    // Pre-loaded Saved Sessions for Progress Dashboard (Step 9)
+    const DEFAULT_SESSIONS = [
+      {
+        id: 'mock-session-1',
+        date: '28 พ.ย. 2569',
+        categoryKey: 'general',
+        categoryLabel: 'ความรู้เรื่องทั่วไป',
+        question: SCRIPTED_SCENARIOS.gwangHero.question,
+        initialIdea: SCRIPTED_SCENARIOS.gwangHero.sampleThinkFirstUser,
+        developedIdea: SCRIPTED_SCENARIOS.gwangHero.sampleDevelopUser,
+        hintsUsed: 1,
+        scores: SCRIPTED_SCENARIOS.gwangHero.finalFeedback.scores,
+        feedback: SCRIPTED_SCENARIOS.gwangHero.finalFeedback,
+        chatLog: [
+          { role: 'user', text: SCRIPTED_SCENARIOS.gwangHero.question },
+          { role: 'ai', text: SCRIPTED_SCENARIOS.gwangHero.thinkFirstAI },
+          { role: 'user', text: SCRIPTED_SCENARIOS.gwangHero.sampleThinkFirstUser },
+          { role: 'ai', text: SCRIPTED_SCENARIOS.gwangHero.questioningAI },
+          { role: 'hint', text: SCRIPTED_SCENARIOS.gwangHero.hintText },
+          { role: 'user', text: SCRIPTED_SCENARIOS.gwangHero.sampleDevelopUser }
+        ],
+        reflection: 'สนุกมากค่ะ ได้ฝึกหยิบจุดเด่นของอาจารย์กวางมาต่อยอดเป็นไอเดียซูเปอร์ฮีโร่แบบสร้างสรรค์แทนที่จะให้ AI คิดให้ทั้งหมด',
+        rating: 5
+      },
+      {
+        id: 'mock-session-2',
+        date: '29 พ.ย. 2569',
+        categoryKey: 'work',
+        categoryLabel: 'ช่วยเหลืองาน / วิชาการ',
+        question: SCRIPTED_SCENARIOS.socialComm.question,
+        initialIdea: SCRIPTED_SCENARIOS.socialComm.sampleThinkFirstUser,
+        developedIdea: SCRIPTED_SCENARIOS.socialComm.sampleDevelopUser,
+        hintsUsed: 1,
+        scores: SCRIPTED_SCENARIOS.socialComm.finalFeedback.scores,
+        feedback: SCRIPTED_SCENARIOS.socialComm.finalFeedback,
+        chatLog: [
+          { role: 'user', text: SCRIPTED_SCENARIOS.socialComm.question },
+          { role: 'ai', text: SCRIPTED_SCENARIOS.socialComm.thinkFirstAI },
+          { role: 'user', text: SCRIPTED_SCENARIOS.socialComm.sampleThinkFirstUser },
+          { role: 'ai', text: SCRIPTED_SCENARIOS.socialComm.questioningAI },
+          { role: 'user', text: SCRIPTED_SCENARIOS.socialComm.sampleDevelopRound1User },
+          { role: 'hint', text: SCRIPTED_SCENARIOS.socialComm.hintText },
+          { role: 'user', text: SCRIPTED_SCENARIOS.socialComm.sampleDevelopUser }
+        ],
+        reflection: 'คำใบ้เรื่องวัจนภาษาและอวัจนภาษาช่วยให้เชื่อมโยงคำตอบเข้ากับหลักวิชาการได้ชัดเจนขึ้นมากค่ะ',
+        rating: 5
+      },
+      {
+        id: 'mock-session-3',
+        date: '30 พ.ย. 2569',
+        categoryKey: 'work',
+        categoryLabel: 'ช่วยเหลืองาน / วิชาการ',
+        question: 'จะออกแบบโครงงานลดขยะพลาสติกในโรงเรียนยังไงให้นักเรียนอยากมีส่วนร่วมจริง?',
+        initialIdea: 'ตั้งถังแยกขยะเพิ่มและติดป้ายรณรงค์ตามอาคารเรียน',
+        developedIdea: 'สร้างระบบสะสมแต้มแยกขยะผ่านบัตรนักเรียน แลกชั่วโมงจิตอาสาและจัดอันดับห้องเรียนสีเขียวประจำเดือน',
+        hintsUsed: 0,
+        scores: { analysis: 86, creativity: 85, reasoning: 87, total: 86 },
+        feedback: {
+          titleSummary: 'เยี่ยมเลยค่ะ! คุณต่อยอดแนวคิดจากการตั้งถังขยะธรรมดาไปสู่ระบบสร้างแรงจูงใจได้เป็นรูปธรรม',
+          framework: 'การปรับเปลี่ยนพฤติกรรมในโรงเรียนควรอาศัย 3 องค์ประกอบ: ความสะดวกในการปฏิบัติ (Facility) + แรงจูงใจเชิงบวก (Gamification) + การมีส่วนร่วมของกลุ่มเพื่อน (Social Proof)',
+          strengths: 'มองเห็นข้อจำกัดของการติดป้ายรณรงค์ทั่วไป และเสนอระบบสะสมแต้มที่จูงใจกลุ่มเป้าหมายได้จริง',
+          improve: 'ควรระบุวิธีการตรวจสอบความถูกต้องของการแยกขยะเพื่อป้องกันการทิ้งปะปนเพื่อสะสมแต้ม',
+          nextSteps: 'ลองออกแบบกติกา 1 หน้ากระดาษและทดลองนำร่องใน 2 ห้องเรียนก่อนขยายผลทั้งโรงเรียน'
+        },
+        chatLog: [
+          { role: 'user', text: 'จะออกแบบโครงงานลดขยะพลาสติกในโรงเรียนยังไงให้นักเรียนอยากมีส่วนร่วมจริง?' },
+          { role: 'ai', text: 'ก่อนที่เดียร์จะแนะนำ ลองแชร์ไอเดียเบื้องต้นของคุณก่อนนะคะว่าปกติโรงเรียนแก้ปัญหานี้ยังไง?' },
+          { role: 'user', text: 'ตั้งถังแยกขยะเพิ่มและติดป้ายรณรงค์ตามอาคารเรียน' },
+          { role: 'ai', text: 'ถ้าตั้งถังแยกขยะอย่างเดียว นักเรียนอาจยังลืมแยก แล้วเราจะเพิ่มแรงจูงใจอะไรให้เพื่อนๆ อยากร่วมมือมากขึ้นคะ?' },
+          { role: 'user', text: 'สร้างระบบสะสมแต้มแยกขยะผ่านบัตรนักเรียน แลกชั่วโมงจิตอาสาและจัดอันดับห้องเรียนสีเขียวประจำเดือน' }
+        ],
+        reflection: 'ได้ฝึกคิดวิเคราะห์ถึงแรงจูงใจของคนใช้งานจริง ทำให้โครงงานกลุ่มน่าสนใจขึ้นเยอะเลยครับ',
+        rating: 5
+      }
+    ];
+
+    // Default Community 5-star rating distribution (128 mock reviews, avg 4.9)
+    const DEFAULT_COMMUNITY = {
+      counts: { 5: 114, 4: 11, 3: 2, 2: 1, 1: 0 },
+      recentReviews: [
+        { name: 'น้องมิ้นท์ • ม.5/2', stars: 5, text: 'ชอบตอนลองเล่นหัวข้ออาจารย์กวางซูเปอร์ฮีโร่มากค่ะ น้องเดียร์ถามชวนคิดจนได้ชื่อพลังสุดฮา!' },
+        { name: 'ภูผา • ปี 1 นิเทศฯ', stars: 5, text: 'ใช้เตรียมหัวข้อการสื่อสารผ่านโซเชียลฯ ได้ฝึกเรียบเรียงความคิดเองก่อนเห็นเฉลย ช่วยได้เยอะมากครับ' },
+        { name: 'แพรวา • ม.6/1', stars: 5, text: 'ปุ่มขอคำใบ้ช่วยเวลาคิดไม่ออกได้ดีมาก ไม่เฉลยตรงๆ แต่ชี้ทางให้เราคิดต่อจนจบ' }
+      ]
+    };
+
+    // Demo Scenario Chips per Category
+    const DEMO_PROMPTS = {
+      general: [
+        {
+          label: '🦸‍♂️ ตัวอย่างสาธิต: ถ้าอาจารย์กวางกลายเป็นซูเปอร์ฮีโร่ จะมีพลังพิเศษอะไร?',
+          text: SCRIPTED_SCENARIOS.gwangHero.question,
+          scenarioId: 'gwangHero'
+        },
+        {
+          label: 'ทำไมคนยุคนี้ถึงสมาธิสั้นลงเวลาดูวิดีโอสั้น?',
+          text: 'ทำไมคนยุคนี้ถึงสมาธิสั้นลงเวลาดูวิดีโอสั้น?',
+          scenarioId: null
+        }
+      ],
+      work: [
+        {
+          label: '📱 ตัวอย่างสาธิต (วิชาการ): การสื่อสารผ่านสื่อสังคมออนไลน์ส่งผลต่อความสัมพันธ์อย่างไร?',
+          text: SCRIPTED_SCENARIOS.socialComm.question,
+          scenarioId: 'socialComm'
+        },
+        {
+          label: 'อยากทำสไลด์นำเสนองานกลุ่มให้น่าสนใจ ควรเริ่มยังไงดี?',
+          text: 'อยากทำสไลด์นำเสนองานกลุ่มให้น่าสนใจ ควรเริ่มยังไงดี?',
+          scenarioId: null
+        }
+      ],
+      other: [
+        {
+          label: 'อยากเริ่มเก็บเงินจากค่าขนมให้ได้ 3,000 บาทใน 1 เทอม ทำยังไงดี?',
+          text: 'อยากเริ่มเก็บเงินจากค่าขนมให้ได้ 3,000 บาทใน 1 เทอม ทำยังไงดี?',
+          scenarioId: null
+        },
+        {
+          label: 'วิธีแบ่งเวลาอ่านหนังสือสอบควบคู่กับการทำกิจกรรมโรงเรียน',
+          text: 'วิธีแบ่งเวลาอ่านหนังสือสอบควบคู่กับการทำกิจกรรมโรงเรียน',
+          scenarioId: null
+        }
+      ]
+    };
+
+    // Progressive Hints for Custom Topics
+    const CUSTOM_CATEGORY_HINTS = {
+      general: [
+        'คำใบ้ที่ 1: ลองแยกประเด็นนี้ออกเป็น 2 มุมมอง คือ “ปัจจัยจากตัวบุคคล/บุคลิก” และ “ผลกระทบที่เกิดขึ้นกับคนรอบข้าง” ดูนะคะ',
+        'คำใบ้ที่ 2: ลองตั้งชื่อหรือสรุปแนวคิดของคุณให้กระชับและเห็นภาพชัดเจนเหมือนพาดหัวข่าวหรือชื่อตัวละครดูสิคะ'
+      ],
+      work: [
+        'คำใบ้ที่ 1: ลองพิจารณาทั้งข้อดีและข้อจำกัดของประเด็นนี้ แล้วเชื่อมโยงกับหลักการหรือทฤษฎีที่เกี่ยวข้องดูนะคะ',
+        'คำใบ้ที่ 2: ลองเสนอแนวทางแก้ไขหรือการประยุกต์ใช้ที่สามารถนำไปปฏิบัติได้จริงในสถานการณ์ประจำวันค่ะ'
+      ],
+      other: [
+        'คำใบ้ที่ 1: ลองระบุ “อุปสรรคสำคัญ” ที่มักเกิดขึ้นในเรื่องนี้ แล้วคิดวิธีรับมือล่วงหน้าดูนะคะ',
+        'คำใบ้ที่ 2: ลองแบ่งแนวคิดออกเป็นขั้นตอนย่อยๆ ที่สามารถเริ่มต้นทำได้ทันทีภายใน 7 วันค่ะ'
+      ]
+    };
+
+    // Active Chat Session State
+    let currentSession = null;
+    let selectedRating = 0;
+
+    function loadSessions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SESSIONS);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+      }
+    }
+
+    function saveSessions(sessions) {
+      localStorage.setItem(STORAGE_KEY_SESSIONS, JSON.stringify(sessions));
+    }
+
+    function loadCommunity() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_COMMUNITY);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_COMMUNITY));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_COMMUNITY));
+      }
+    }
+
+    function saveCommunity(community) {
+      localStorage.setItem(STORAGE_KEY_COMMUNITY, JSON.stringify(community));
+    }
+
+    /******************************************************************
+     * 2. NAVIGATION & UI HELPERS
+     ******************************************************************/
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('fade-in');
+        void target.offsetWidth;
+        target.classList.add('fade-in');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-50', 'text-brand-700', 'font-semibold');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+
+      const activeMap = {
+        home: 'nav-home',
+        select: 'nav-start',
+        chat: 'nav-start',
+        reflection: 'nav-start',
+        progress: 'nav-progress'
+      };
+      const activeBtn = document.getElementById(activeMap[viewName]);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        activeBtn.classList.add('bg-brand-50', 'text-brand-700', 'font-semibold');
+      }
+
+      if (viewName === 'home') renderCommunityStats();
+      if (viewName === 'progress') renderProgressDashboard();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-slate-900 text-white' : 'bg-brand-600 text-white';
+      toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 pointer-events-auto fade-in`;
+      toast.innerHTML = `
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /******************************************************************
+     * 3. STEP 1: HOME COMMUNITY STATS RENDERING
+     ******************************************************************/
+    function renderCommunityStats() {
+      const community = loadCommunity();
+      const counts = community.counts;
+      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      const weightedSum = (counts[5] * 5) + (counts[4] * 4) + (counts[3] * 3) + (counts[2] * 2) + (counts[1] * 1);
+      const avg = total > 0 ? (weightedSum / total).toFixed(1) : '0.0';
+
+      document.getElementById('stat-total-thinkers').textContent = total.toLocaleString();
+      document.getElementById('stat-total-reviews').textContent = total.toLocaleString();
+      document.getElementById('stat-avg-rating').textContent = avg;
+
+      // Render Average Stars
+      const avgStarsEl = document.getElementById('stat-avg-stars');
+      avgStarsEl.innerHTML = '';
+      const rounded = Math.round(parseFloat(avg));
+      for (let i = 1; i <= 5; i++) {
+        avgStarsEl.innerHTML += `
+          <svg class="w-5 h-5 ${i <= rounded ? 'text-amber-400' : 'text-slate-200'}" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+        `;
+      }
+
+      // Render Distribution Bars (5 down to 1)
+      const barsEl = document.getElementById('stat-distribution-bars');
+      barsEl.innerHTML = '';
+      for (let star = 5; star >= 1; star--) {
+        const count = counts[star] || 0;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        barsEl.innerHTML += `
+          <div class="flex items-center gap-3 text-xs">
+            <div class="w-12 font-medium text-slate-600 flex items-center gap-1">
+              <span>${star}</span>
+              <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-brand-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+            <div class="w-10 text-right text-slate-500 font-medium">${pct}%</div>
+          </div>
+        `;
+      }
+
+      // Render Recent Community Reviews
+      const reviewsGrid = document.getElementById('recent-reviews-grid');
+      reviewsGrid.innerHTML = '';
+      (community.recentReviews || []).slice(0, 3).forEach(r => {
+        reviewsGrid.innerHTML += `
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">${escapeHtml(r.name)}</span>
+              <span class="text-xs text-amber-500 font-bold">${'★'.repeat(r.stars)}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">“${escapeHtml(r.text)}”</p>
+          </div>
+        `;
+      });
+
+      const sessions = loadSessions();
+      document.getElementById('nav-session-count').textContent = sessions.length;
+    }
+
+    /******************************************************************
+     * 4. STEP 2: SELECT TOPIC LOGIC
+     ******************************************************************/
+    function focusOtherCard() {
+      const wrapper = document.getElementById('other-input-wrapper');
+      const footer = document.getElementById('other-card-footer');
+      const card = document.getElementById('card-other');
+      wrapper.classList.remove('hidden');
+      footer.classList.add('hidden');
+      card.classList.add('border-brand-500', 'ring-2', 'ring-brand-100');
+      document.getElementById('other-topic-input').focus();
+    }
+
+    function confirmOtherCategory() {
+      const customVal = document.getElementById('other-topic-input').value.trim();
+      const label = customVal ? `อื่นๆ: ${customVal}` : 'อื่นๆ (ทั่วไป)';
+      startChatSession('other', label);
+    }
+
+    function selectCategory(key) {
+      const labels = {
+        general: 'ความรู้เรื่องทั่วไป',
+        work: 'ช่วยเหลืองาน / วิชาการ'
+      };
+      startChatSession(key, labels[key] || 'ความรู้เรื่องทั่วไป');
+    }
+
+    /******************************************************************
+     * 5. STEPS 3–7: SOCRATIC CHAT WORKSPACE LOGIC
+     ******************************************************************/
+    function startChatSession(categoryKey, categoryLabel) {
+      currentSession = {
+        id: 'session-' + Date.now(),
+        date: new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }),
+        categoryKey,
+        categoryLabel,
+        scenarioId: categoryKey === 'general' ? 'gwangHero' : (categoryKey === 'work' ? 'socialComm' : null),
+        stage: 0, // 0: Ask Question, 1: Think First, 2: AI Questioning (Develop Round 1), 2.5: SocialComm Round 2 after Hint, 3: Feedback Done
+        question: '',
+        initialIdea: '',
+        developedIdea: '',
+        hintsUsed: 0,
+        scores: null,
+        feedback: null,
+        chatLog: [],
+        reflection: '',
+        rating: 0
+      };
+
+      // Reset UI
+      document.getElementById('chat-category-badge').textContent = categoryLabel;
+      document.getElementById('chat-messages').innerHTML = '';
+      document.getElementById('chat-input').value = '';
+      document.getElementById('chat-input').placeholder = 'พิมพ์คำถามหรือปัญหาที่คุณอยากชวนน้องเดียร์คิด...';
+      document.getElementById('chat-input-bar').classList.remove('hidden');
+      document.getElementById('chat-complete-bar').classList.add('hidden');
+      document.getElementById('hint-btn-wrapper').classList.add('hidden');
+      document.getElementById('hint-placeholder-text').classList.remove('hidden');
+      document.getElementById('hint-counter-badge').classList.add('hidden');
+      document.getElementById('hints-used-count').textContent = '0';
+      document.getElementById('btn-request-hint').disabled = false;
+      document.getElementById('btn-request-hint').classList.remove('opacity-50', 'cursor-not-allowed');
+      document.getElementById('btn-request-hint').innerHTML = '<span>💡 ขอคำใบ้จากน้องเดียร์ (Hint)</span>';
+
+      // Populate Demo Prompts
+      const promptsBar = document.getElementById('demo-prompts-bar');
+      const promptsList = document.getElementById('demo-prompts-list');
+      promptsBar.classList.remove('hidden');
+      promptsList.innerHTML = '';
+      const prompts = DEMO_PROMPTS[categoryKey] || DEMO_PROMPTS.general;
+      prompts.forEach(p => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'text-left text-xs px-3.5 py-2 rounded-full bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-200 hover:border-brand-300 font-medium transition shadow-2xs';
+        chip.textContent = p.label;
+        chip.onclick = () => {
+          currentSession.scenarioId = p.scenarioId;
+          document.getElementById('chat-input').value = p.text;
+          document.getElementById('chat-input').focus();
+        };
+        promptsList.appendChild(chip);
+      });
+
+      updateStepper(1);
+      navigateTo('chat');
+
+      // Initial Greeting from Nong Idea (น้องเดียร์)
+      appendAIMessage(`สวัสดีค่ะ! น้องเดียร์ (Nong Idea) ยินดีช่วยชวนคิดในหมวด <strong>“${escapeHtml(categoryLabel)}”</strong> ค่ะ 😊<br><br>พิมพ์คำถามหรือปัญหาที่คุณอยากหาคำตอบลงในช่องด้านล่างได้เลย (หรือคลิกเลือก <strong>ตัวอย่างคำถามสาธิต</strong> ด้านล่างเพื่อทดลองทันทีนะคะ)`);
+    }
+
+    // Presenter Demo Auto-Fill Helper
+    function autoFillDemoStep() {
+      if (!currentSession) return;
+      const inputEl = document.getElementById('chat-input');
+      const activeScenario = currentSession.scenarioId ? SCRIPTED_SCENARIOS[currentSession.scenarioId] : null;
+
+      if (currentSession.stage === 0) {
+        if (activeScenario) {
+          inputEl.value = activeScenario.question;
+        } else {
+          const fallback = (DEMO_PROMPTS[currentSession.categoryKey] || DEMO_PROMPTS.general)[0];
+          inputEl.value = fallback.text;
+        }
+      } else if (currentSession.stage === 1) {
+        if (activeScenario) {
+          inputEl.value = activeScenario.sampleThinkFirstUser;
+        } else {
+          inputEl.value = 'หนูคิดว่าเรื่องนี้มีทั้งข้อดีและข้อจำกัดในตัว ถ้าเราวางแผนและแบ่งขั้นตอนให้ชัดเจนจะช่วยให้แก้ปัญหาได้ตรงจุดมากขึ้นค่ะ';
+        }
+      } else if (currentSession.stage === 2) {
+        if (currentSession.scenarioId === 'socialComm') {
+          inputEl.value = SCRIPTED_SCENARIOS.socialComm.sampleDevelopRound1User;
+        } else if (activeScenario) {
+          inputEl.value = activeScenario.sampleDevelopUser;
+        } else {
+          inputEl.value = 'จากการวิเคราะห์เพิ่มเติม หนูคิดว่าเราควรเริ่มจากการทำความเข้าใจกลุ่มเป้าหมาย ทดลองลงมือทำในสเกลเล็กๆ และนำผลลัพธ์มาปรับปรุงต่อเนื่องค่ะ';
+        }
+      } else if (currentSession.stage === 2.5) {
+        inputEl.value = SCRIPTED_SCENARIOS.socialComm.sampleDevelopUser;
+      }
+
+      inputEl.focus();
+    }
+
+    function updateStepper(activeStep) {
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById(`stepper-${i}`);
+        el.classList.remove('bg-brand-600', 'text-white', 'border-brand-600', 'bg-brand-50', 'text-brand-700', 'border-brand-200', 'bg-slate-50', 'text-slate-400', 'border-slate-200');
+        if (i < activeStep) {
+          el.classList.add('bg-brand-50', 'text-brand-700', 'border-brand-200');
+        } else if (i === activeStep) {
+          el.classList.add('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-sm');
+        } else {
+          el.classList.add('bg-slate-50', 'text-slate-400', 'border-slate-200');
+        }
+      }
+
+      const subtitles = {
+        1: 'Step 2–3: พิมพ์คำถามและเตรียมคิดด้วยตัวเองก่อน',
+        2: 'Step 3: Think First — ลองเสนอไอเดียเบื้องต้นของคุณก่อน',
+        3: 'Step 4: AI Questioning — น้องเดียร์ตั้งคำถามเจาะลึก',
+        4: 'Step 5–6: Hint & Develop — ขอคำใบ้และต่อยอดความคิด',
+        5: 'Step 7: AI Feedback — รับคำแนะนำและบทสรุปจากน้องเดียร์'
+      };
+      document.getElementById('chat-stage-subtitle').textContent = subtitles[activeStep] || '';
+    }
+
+    function handleInputKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleChatSubmit(e);
+      }
+    }
+
+    function appendUserMessage(text) {
+      const container = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = 'flex justify-end fade-in';
+      div.innerHTML = `
+        <div class="max-w-[85%] sm:max-w-[75%] bg-brand-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm leading-relaxed shadow-sm">
+          <div class="text-[10px] font-semibold text-brand-100 mb-0.5">คุณ (ผู้เรียน)</div>
+          ${escapeHtml(text).replace(/\n/g, '<br>')}
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendAIMessage(htmlContent, isHint = false) {
+      const container = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = 'flex items-start gap-2.5 fade-in';
+      const bubbleStyle = isHint
+        ? 'bg-amber-50 border border-amber-200 text-amber-950'
+        : 'bg-slate-100 border border-slate-200 text-slate-800';
+
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-white border border-brand-200 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 5V10M13 13L16.5 16.5M51 13L47.5 16.5" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M22 44C22 40 16 36.5 16 28.5C16 19.8 23.2 13 32 13C40.8 13 48 19.8 48 28.5C48 36.5 42 40 42 44H22Z" fill="#FFFBEB" stroke="#1E293B" stroke-width="2.5"/>
+            <circle cx="26.5" cy="28" r="2.8" fill="#1E293B"/>
+            <circle cx="37.5" cy="28" r="2.8" fill="#1E293B"/>
+            <path d="M29 33.5C30.5 35.3 33.5 35.3 35 33.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="23" y="44" width="18" height="4.5" rx="2" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+            <rect x="25" y="48.5" width="14" height="4.5" rx="2" fill="#DC2626" stroke="#1E293B" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="max-w-[88%] sm:max-w-[80%] ${bubbleStyle} rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed">
+          <div class="text-[11px] font-bold ${isHint ? 'text-amber-700' : 'text-brand-600'} mb-1">น้องเดียร์ (Nong Idea)</div>
+          ${htmlContent}
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const container = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.id = 'typing-indicator';
+      div.className = 'flex items-start gap-2.5 fade-in';
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-white border border-brand-200 flex items-center justify-center shrink-0">
+          <span class="text-xs font-bold text-brand-600">AI</span>
+        </div>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span>
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('typing-indicator');
+      if (el) el.remove();
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      if (!currentSession) return;
+
+      const inputEl = document.getElementById('chat-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      inputEl.value = '';
+      appendUserMessage(text);
+      currentSession.chatLog.push({ role: 'user', text });
+
+      // Detect scripted scenario if user typed matching keywords directly
+      if (currentSession.stage === 0) {
+        if (text.includes('อาจารย์กวาง') || text.includes('ซูเปอร์ฮีโร่')) {
+          currentSession.scenarioId = 'gwangHero';
+        } else if (text.includes('สื่อสังคมออนไลน์') || text.includes('ความสัมพันธ์ระหว่างบุคคล')) {
+          currentSession.scenarioId = 'socialComm';
+        } else if (currentSession.scenarioId && text !== SCRIPTED_SCENARIOS[currentSession.scenarioId].question) {
+          currentSession.scenarioId = null;
+        }
+      }
+
+      document.getElementById('demo-prompts-bar').classList.add('hidden');
+
+      inputEl.disabled = true;
+      document.getElementById('btn-send-chat').disabled = true;
+      showTypingIndicator();
+
+      setTimeout(() => {
+        removeTypingIndicator();
+        inputEl.disabled = false;
+        document.getElementById('btn-send-chat').disabled = false;
+
+        const activeScenario = currentSession.scenarioId ? SCRIPTED_SCENARIOS[currentSession.scenarioId] : null;
+
+        if (currentSession.stage === 0) {
+          // STEP 3: Think First
+          currentSession.question = text;
+          currentSession.stage = 1;
+          updateStepper(2);
+
+          const aiReply = activeScenario
+            ? activeScenario.thinkFirstAI
+            : `เป็นคำถามที่น่าสนใจมากเลยค่ะเกี่ยวกับ <strong>“${escapeHtml(text)}”</strong><br><br>ก่อนที่เดียร์จะช่วยวิเคราะห์ ขอชวนคุณลองคิดด้วยตัวเองก่อนนะคะว่า <strong>คุณมีความคิดเห็นหรือแนวคิดเบื้องต้นอย่างไรเกี่ยวกับเรื่องนี้?</strong>`;
+
+          currentSession.chatLog.push({ role: 'ai', text: aiReply });
+          appendAIMessage(`
+            <div class="text-[11px] font-semibold text-slate-500 mb-1">Step 3: Think First — ลองคิดด้วยตัวเองก่อน</div>
+            ${aiReply}
+          `);
+          inputEl.placeholder = 'พิมพ์แนวคิดหรือความคิดเห็นเบื้องต้นของคุณ...';
+          inputEl.focus();
+
+        } else if (currentSession.stage === 1) {
+          // STEP 4: AI Questioning
+          currentSession.initialIdea = text;
+          currentSession.stage = 2;
+          updateStepper(3);
+
+          // Enable Hint Button
+          document.getElementById('hint-btn-wrapper').classList.remove('hidden');
+          document.getElementById('hint-placeholder-text').classList.add('hidden');
+          document.getElementById('hint-counter-badge').classList.remove('hidden');
+
+          const aiReply = activeScenario
+            ? activeScenario.questioningAI
+            : generateCustomProbingQuestions(currentSession.categoryKey, text);
+
+          currentSession.chatLog.push({ role: 'ai', text: aiReply });
+          appendAIMessage(`
+            <div class="text-[11px] font-semibold text-slate-500 mb-1">Step 4: AI Questioning — ตั้งคำถามกระตุ้นความคิด</div>
+            ${aiReply}
+            <div class="mt-2.5 text-xs text-slate-500">💡 ลองพิมพ์แนวคิดที่ต่อยอดได้เลย หรือกดปุ่ม <strong>“💡 ขอคำใบ้จากน้องเดียร์ (Hint)”</strong> ด้านล่างได้นะคะ</div>
+          `);
+          inputEl.placeholder = 'พิมพ์แนวคิดที่วิเคราะห์เพิ่มเติมของคุณ...';
+          inputEl.focus();
+
+        } else if (currentSession.stage === 2 && currentSession.scenarioId === 'socialComm') {
+          // Scenario B has an extra turn where Nong Idea gives the academic Hint on verbal/non-verbal communication before the final reflection
+          currentSession.stage = 2.5;
+          updateStepper(4);
+          currentSession.hintsUsed += 1;
+          document.getElementById('hints-used-count').textContent = currentSession.hintsUsed;
+
+          const hintReply = SCRIPTED_SCENARIOS.socialComm.hintText;
+          currentSession.chatLog.push({ role: 'hint', text: hintReply });
+          appendAIMessage(`
+            <div class="text-xs font-bold text-amber-800 mb-1">💡 Step 5: Hint — คำใบ้จากน้องเดียร์</div>
+            ${hintReply}
+            <div class="mt-2 text-xs text-amber-800/80">ลองนำคำใบ้นี้มาต่อยอดความคิดเห็นของคุณอีกนิดนะคะ (Step 6: Develop Ideas)</div>
+          `, true);
+
+          // Disable hint button since hint was just provided
+          const btn = document.getElementById('btn-request-hint');
+          btn.disabled = true;
+          btn.classList.add('opacity-50', 'cursor-not-allowed');
+          btn.innerHTML = '<span>💡 แสดงคำใบ้เรียบร้อยแล้ว</span>';
+
+          inputEl.placeholder = 'พิมพ์แนวคิดที่พัฒนาเพิ่มเติมจากคำใบ้...';
+          inputEl.focus();
+
+        } else if (currentSession.stage === 2 || currentSession.stage === 2.5) {
+          // STEP 6 -> STEP 7: Final AI Feedback
+          currentSession.developedIdea = text;
+          currentSession.stage = 3;
+          updateStepper(5);
+
+          document.getElementById('chat-input-bar').classList.add('hidden');
+          document.getElementById('chat-complete-bar').classList.remove('hidden');
+
+          const feedbackObj = activeScenario
+            ? activeScenario.finalFeedback
+            : generateCustomFeedbackResult(currentSession);
+
+          currentSession.scores = feedbackObj.scores;
+          currentSession.feedback = feedbackObj;
+
+          appendFeedbackCard(feedbackObj);
+        }
+      }, 750);
+    }
+
+    function generateCustomProbingQuestions(categoryKey, initialIdea) {
+      if (categoryKey === 'work') {
+        return `เดียร์เห็นจุดเริ่มต้นที่ดีจากแนวคิดของคุณที่ว่า <em>“${escapeHtml(initialIdea)}”</em> ค่ะ<br>งั้นเดียร์ขอถามต่ออีกนิดนะคะ<ol class="list-decimal pl-5 my-2 space-y-1 text-slate-700"><li>แนวคิดนี้มี <strong>ข้อดีและข้อจำกัด</strong> อะไรบ้างเมื่อนำไปปฏิบัติจริง?</li><li>เราจะเชื่อมโยงแนวคิดนี้เข้ากับ <strong>หลักการหรือเหตุผลสนับสนุน</strong> อย่างไรให้น่าเชื่อถือมากขึ้น?</li></ol>`;
+      }
+      return `เดียร์เห็นมุมมองที่น่าสนใจจากคำตอบของคุณค่ะ! ลองวิเคราะห์ต่อยอดอีกนิดนะคะ:<ol class="list-decimal pl-5 my-2 space-y-1 text-slate-700"><li>ถ้ามองในมุมของคนที่ได้รับผลกระทบหรือผู้ที่เกี่ยวข้องโดยตรง เขาจะรู้สึกอย่างไร?</li><li>คุณสามารถ <strong>สร้างสรรค์หรือปรับปรุงแนวคิดนี้</strong> ให้ชัดเจนและนำไปใช้จริงได้อย่างไรบ้างคะ?</li></ol>`;
+    }
+
+    // STEP 5: Request Hint Button Handler
+    function requestHint() {
+      if (!currentSession || (currentSession.stage !== 2 && currentSession.stage !== 2.5)) return;
+
+      const activeScenario = currentSession.scenarioId ? SCRIPTED_SCENARIOS[currentSession.scenarioId] : null;
+
+      if (activeScenario) {
+        if (currentSession.hintsUsed >= 1) return;
+        currentSession.hintsUsed = 1;
+        document.getElementById('hints-used-count').textContent = '1';
+
+        if (currentSession.scenarioId === 'socialComm') {
+          currentSession.stage = 2.5;
+        }
+        updateStepper(4);
+
+        currentSession.chatLog.push({ role: 'hint', text: activeScenario.hintText });
+        appendAIMessage(`
+          <div class="text-xs font-bold text-amber-800 mb-1">💡 Step 5: Hint — คำใบ้จากน้องเดียร์</div>
+          ${activeScenario.hintText}
+        `, true);
+
+        const btn = document.getElementById('btn-request-hint');
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = '<span>💡 ใช้คำใบ้แล้ว (1/1)</span>';
+        return;
+      }
+
+      // Custom topic progressive hints (up to 2)
+      if (currentSession.hintsUsed >= 2) return;
+      const hints = CUSTOM_CATEGORY_HINTS[currentSession.categoryKey] || CUSTOM_CATEGORY_HINTS.general;
+      const hintText = hints[currentSession.hintsUsed];
+      currentSession.hintsUsed += 1;
+      document.getElementById('hints-used-count').textContent = currentSession.hintsUsed;
+      updateStepper(4);
+
+      currentSession.chatLog.push({ role: 'hint', text: hintText });
+      appendAIMessage(`
+        <div class="text-xs font-bold text-amber-800 mb-1">💡 Step 5: Hint — คำใบ้จากน้องเดียร์ (${currentSession.hintsUsed}/2)</div>
+        ${hintText}
+      `, true);
+
+      if (currentSession.hintsUsed >= 2) {
+        const btn = document.getElementById('btn-request-hint');
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = '<span>💡 ใช้คำใบ้ครบแล้ว (2/2)</span>';
+      }
+    }
+
+    function generateCustomFeedbackResult(session) {
+      const lenBonus = Math.min(10, Math.floor(session.developedIdea.length / 15));
+      const analysis = Math.min(96, 84 + lenBonus);
+      const creativity = Math.min(96, 82 + lenBonus);
+      const reasoning = Math.min(97, 85 + lenBonus);
+      const total = Math.round((analysis + creativity + reasoning) / 3);
+
+      return {
+        titleSummary: `เก่งมากเลยค่ะ! จากการคิดวิเคราะห์ของคุณในหัวข้อ “${session.question}” เดียร์ขอสรุปคำแนะนำดังนี้ค่ะ`,
+        framework: `การแก้ปัญหาและต่อยอดไอเดียในเรื่องนี้ควรเริ่มจากการวิเคราะห์สาเหตุหลัก (Root Cause) ควบคู่กับการออกแบบแนวทางปฏิบัติที่ชัดเจนและวัดผลได้จริง`,
+        strengths: `คุณสามารถพัฒนาจากไอเดียเบื้องต้น (“${session.initialIdea.slice(0, 42)}${session.initialIdea.length > 42 ? '...' : ''}”) ไปสู่แนวคิดที่มีเหตุผลรองรับมากขึ้น`,
+        improve: 'ควรยกตัวอย่างสถานการณ์จริงหรือเชื่อมโยงกับหลักการประกอบ เพื่อเพิ่มน้ำหนักและความน่าเชื่อถือให้กับแนวคิด',
+        nextSteps: 'ลองนำแนวคิดนี้ไปเขียนสรุปเป็นแผนปฏิบัติ 3 ขั้นตอนสั้นๆ แล้วทดลองนำไปปรับใช้ดูนะคะ',
+        scores: { analysis, creativity, reasoning, total }
+      };
+    }
+
+    // STEP 7: Render Structured White-and-Red AI Feedback Card
+    function appendFeedbackCard(fb) {
+      const { scores } = fb;
+      const html = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <div>
+              <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Step 7: น้องเดียร์ • Final Feedback</span>
+              <h4 class="text-base font-bold text-slate-900 mt-0.5">${escapeHtml(fb.titleSummary)}</h4>
+            </div>
+            <div class="text-right shrink-0 ml-2">
+              <div class="text-[11px] text-slate-500">คะแนนรวม</div>
+              <div class="text-xl font-bold text-brand-600">${scores.total}/100</div>
+            </div>
+          </div>
+
+          <!-- Critical Thinking Skill Breakdown Badges -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200 text-center">
+              <div class="text-[11px] text-slate-500">การวิเคราะห์เชิงลึก</div>
+              <div class="text-base font-bold text-slate-900">${scores.analysis}%</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200 text-center">
+              <div class="text-[11px] text-slate-500">ความคิดสร้างสรรค์</div>
+              <div class="text-base font-bold text-slate-900">${scores.creativity}%</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200 text-center">
+              <div class="text-[11px] text-slate-500">การเชื่อมโยงเหตุผล</div>
+              <div class="text-base font-bold text-slate-900">${scores.reasoning}%</div>
+            </div>
+          </div>
+
+          <!-- Structured Feedback Sections -->
+          <div class="space-y-2.5 text-sm">
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200">
+              <div class="font-semibold text-slate-900 mb-1">🎯 คำตอบและกรอบแนวคิด</div>
+              <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">${escapeHtml(fb.framework)}</p>
+            </div>
+            <div class="bg-emerald-50/80 rounded-xl p-3.5 border border-emerald-200">
+              <div class="font-semibold text-emerald-900 mb-1">✅ จุดแข็งของไอเดียคุณ</div>
+              <p class="text-emerald-800 text-xs sm:text-sm leading-relaxed">${escapeHtml(fb.strengths)}</p>
+            </div>
+            <div class="bg-amber-50/80 rounded-xl p-3.5 border border-amber-200">
+              <div class="font-semibold text-amber-900 mb-1">🔍 สิ่งที่ควรพัฒนา</div>
+              <p class="text-amber-800 text-xs sm:text-sm leading-relaxed">${escapeHtml(fb.improve)}</p>
+            </div>
+            <div class="bg-brand-50/80 rounded-xl p-3.5 border border-brand-200">
+              <div class="font-semibold text-brand-900 mb-1">🚀 แนวทางต่อยอด</div>
+              <p class="text-brand-800 text-xs sm:text-sm leading-relaxed">${escapeHtml(fb.nextSteps)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      appendAIMessage(html);
+    }
+
+    /******************************************************************
+     * 6. STEP 8: FINAL REFLECTION & 5-STAR RATING
+     ******************************************************************/
+    function openReflectionView() {
+      selectedRating = 0;
+      document.getElementById('reflection-text').value = '';
+      updateStarVisuals(0);
+      document.getElementById('rating-label').textContent = 'กรุณาเลือกจำนวนดาว (1 - 5 ดาว)';
+      navigateTo('reflection');
+    }
+
+    function setRating(val) {
+      selectedRating = val;
+      updateStarVisuals(val);
+      const labels = {
+        1: '1 ดาว — ยังต้องปรับปรุงอีกมาก',
+        2: '2 ดาว — พอใช้ได้ อยากให้ช่วยแนะแนวเพิ่ม',
+        3: '3 ดาว — ปานกลาง ได้ลองคิดบ้าง',
+        4: '4 ดาว — ดีมาก ช่วยกระตุ้นให้คิดวิเคราะห์ได้ดี',
+        5: '5 ดาว — ยอดเยี่ยม! ได้ฝึกคิดวิเคราะห์ด้วยตัวเองเต็มที่'
+      };
+      document.getElementById('rating-label').textContent = labels[val];
+    }
+
+    function hoverRating(val) {
+      updateStarVisuals(val);
+    }
+
+    function resetHoverRating() {
+      updateStarVisuals(selectedRating);
+    }
+
+    function updateStarVisuals(activeCount) {
+      document.querySelectorAll('.star-btn svg').forEach((svg, idx) => {
+        if (idx < activeCount) {
+          svg.classList.remove('text-slate-300');
+          svg.classList.add('text-amber-400');
+        } else {
+          svg.classList.remove('text-amber-400');
+          svg.classList.add('text-slate-300');
+        }
+      });
+    }
+
+    function submitReflection() {
+      if (selectedRating === 0) {
+        showToast('กรุณาเลือกคะแนน 1 - 5 ดาวก่อนบันทึกนะคะ', 'error');
+        return;
+      }
+
+      const reflectionText = document.getElementById('reflection-text').value.trim() ||
+        'ได้ฝึกตั้งคำถามและคิดวิเคราะห์ด้วยตัวเองก่อนรับคำแนะนำจากน้องเดียร์';
+
+      if (currentSession) {
+        currentSession.rating = selectedRating;
+        currentSession.reflection = reflectionText;
+
+        // 1. Save to user's saved sessions
+        const sessions = loadSessions();
+        sessions.push(currentSession);
+        saveSessions(sessions);
+
+        // 2. Update live community 5-star stats on homepage
+        const community = loadCommunity();
+        community.counts[selectedRating] = (community.counts[selectedRating] || 0) + 1;
+        if (!community.recentReviews) community.recentReviews = [];
+        community.recentReviews.unshift({
+          name: 'คุณ (ผู้ใช้งานล่าสุด)',
+          stars: selectedRating,
+          text: reflectionText
+        });
+        saveCommunity(community);
+      }
+
+      showToast('บันทึกผลงานและอัปเดตสถิติ 5 ดาวเรียบร้อยแล้ว!');
+      renderCommunityStats();
+      navigateTo('progress');
+    }
+
+    /******************************************************************
+     * 7. STEP 9: SAVE & TRACK PROGRESS DASHBOARD
+     ******************************************************************/
+    function renderProgressDashboard() {
+      const sessions = loadSessions();
+      document.getElementById('nav-session-count').textContent = sessions.length;
+
+      const total = sessions.length;
+      const avgScore = total > 0
+        ? Math.round(sessions.reduce((acc, s) => acc + (s.scores?.total || 0), 0) / total)
+        : 0;
+      const totalHints = sessions.reduce((acc, s) => acc + (s.hintsUsed || 0), 0);
+
+      // Determine top category
+      const catCounts = {};
+      sessions.forEach(s => {
+        catCounts[s.categoryLabel] = (catCounts[s.categoryLabel] || 0) + 1;
+      });
+      let topCat = 'ความรู้เรื่องทั่วไป';
+      let maxCatCount = 0;
+      Object.entries(catCounts).forEach(([label, count]) => {
+        if (count >= maxCatCount) {
+          maxCatCount = count;
+          topCat = label;
+        }
+      });
+
+      document.getElementById('kpi-total-sessions').textContent = total;
+      document.getElementById('kpi-avg-score').textContent = avgScore;
+      document.getElementById('kpi-total-hints').textContent = totalHints;
+      document.getElementById('kpi-top-category').textContent = topCat;
+
+      renderProgressChart(sessions);
+      renderSavedSessionsList(sessions);
+    }
+
+    function renderProgressChart(sessions) {
+      const container = document.getElementById('progress-chart-container');
+      if (sessions.length === 0) {
+        container.innerHTML = '<div class="text-sm text-slate-400 text-center py-8">ยังไม่มีข้อมูลการฝึกคิด</div>';
+        return;
+      }
+
+      const width = Math.max(520, sessions.length * 120);
+      const height = 195;
+      const padX = 50;
+      const padY = 28;
+      const chartW = width - padX * 2;
+      const chartH = height - padY * 2;
+
+      const points = sessions.map((s, idx) => {
+        const x = sessions.length === 1 ? width / 2 : padX + (idx * (chartW / (sessions.length - 1)));
+        const score = s.scores?.total || 80;
+        const y = padY + chartH - ((score / 100) * chartH);
+        return { x, y, score, label: `ครั้งที่ ${idx + 1}` };
+      });
+
+      const polylinePoints = points.map(p => `${p.x},${p.y}`).join(' ');
+
+      const svg = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-48 min-w-[460px]" xmlns="http://www.w3.org/2000/svg">
+          <!-- Horizontal Grid Lines -->
+          <line x1="${padX}" y1="${padY}" x2="${width - padX}" y2="${padY}" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+          <line x1="${padX}" y1="${padY + chartH / 2}" x2="${width - padX}" y2="${padY + chartH / 2}" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+          <line x1="${padX}" y1="${padY + chartH}" x2="${width - padX}" y2="${padY + chartH}" stroke="#CBD5E1"/>
+
+          <!-- Y Axis Labels -->
+          <text x="${padX - 10}" y="${padY + 4}" text-anchor="end" fill="#94A3B8" font-size="11">100</text>
+          <text x="${padX - 10}" y="${padY + chartH / 2 + 4}" text-anchor="end" fill="#94A3B8" font-size="11">50</text>
+          <text x="${padX - 10}" y="${padY + chartH + 4}" text-anchor="end" fill="#94A3B8" font-size="11">0</text>
+
+          <!-- Line Path -->
+          ${points.length > 1 ? `<polyline fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}"/>` : ''}
+
+          <!-- Data Nodes -->
+          ${points.map(p => `
+            <g>
+              <circle cx="${p.x}" cy="${p.y}" r="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>
+              <text x="${p.x}" y="${p.y - 12}" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700">${p.score}</text>
+              <text x="${p.x}" y="${height - 6}" text-anchor="middle" fill="#64748B" font-size="11">${p.label}</text>
+            </g>
+          `).join('')}
+        </svg>
+      `;
+      container.innerHTML = svg;
+    }
+
+    function renderSavedSessionsList(sessions) {
+      const listEl = document.getElementById('saved-sessions-list');
+      listEl.innerHTML = '';
+
+      [...sessions].reverse().forEach((s) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden transition hover:border-slate-300';
+
+        const chatLogHtml = (s.chatLog || []).map(msg => {
+          if (msg.role === 'user') {
+            return `<div class="text-xs bg-brand-50 text-brand-900 rounded-xl p-2.5 border border-brand-100"><strong>คุณ:</strong> ${escapeHtml(msg.text)}</div>`;
+          }
+          if (msg.role === 'hint') {
+            return `<div class="text-xs bg-amber-50 text-amber-900 rounded-xl p-2.5 border border-amber-200"><strong>💡 คำใบ้จากน้องเดียร์:</strong> ${escapeHtml(msg.text)}</div>`;
+          }
+          return `<div class="text-xs bg-white text-slate-700 rounded-xl p-2.5 border border-slate-200"><strong>น้องเดียร์:</strong> ${msg.text}</div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <button onclick="toggleSessionDetail('${s.id}')" class="w-full text-left p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 focus:outline-none">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-100 text-[11px] font-semibold">${escapeHtml(s.categoryLabel)}</span>
+                <span class="text-xs text-slate-400">${escapeHtml(s.date)}</span>
+                <span class="text-xs text-slate-500">• คำใบ้ที่ใช้: ${s.hintsUsed || 0}</span>
+              </div>
+              <div class="font-semibold text-slate-900 text-sm sm:text-base">${escapeHtml(s.question)}</div>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <div class="text-right">
+                <div class="text-xs text-slate-400">คะแนนคิดวิเคราะห์</div>
+                <div class="text-base font-bold text-brand-600">${s.scores?.total || 0}/100</div>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-400 text-sm font-bold">
+                <span>${s.rating || 5}</span>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <svg id="chevron-${s.id}" class="w-5 h-5 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+
+          <!-- Expandable Detail -->
+          <div id="detail-${s.id}" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 bg-slate-50/70 space-y-4 text-xs sm:text-sm">
+            <!-- Chat History -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-700">💬 ประวัติการถาม-ตอบกับน้องเดียร์</div>
+              <div class="space-y-2 max-h-64 overflow-y-auto chat-scroll pr-1">
+                ${chatLogHtml}
+              </div>
+            </div>
+
+            <!-- AI Feedback Summary -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+              <div class="text-xs font-bold text-brand-600">🎯 น้องเดียร์ • Final Feedback</div>
+              <p class="text-slate-800 font-medium">${escapeHtml(s.feedback?.titleSummary || '')}</p>
+              <p class="text-slate-600 text-xs leading-relaxed"><strong>คำตอบและกรอบแนวคิด:</strong> ${escapeHtml(s.feedback?.framework || '')}</p>
+              <p class="text-emerald-700 text-xs"><strong>จุดแข็ง:</strong> ${escapeHtml(s.feedback?.strengths || '')}</p>
+              <p class="text-amber-700 text-xs"><strong>สิ่งที่ควรพัฒนา:</strong> ${escapeHtml(s.feedback?.improve || '')}</p>
+              <p class="text-brand-700 text-xs"><strong>แนวทางต่อยอด:</strong> ${escapeHtml(s.feedback?.nextSteps || '')}</p>
+            </div>
+
+            <!-- Reflection -->
+            <div class="bg-brand-50/70 p-3.5 rounded-xl border border-brand-100">
+              <div class="text-xs font-bold text-brand-700 mb-0.5">📝 สิ่งที่ได้เรียนรู้ (Final Reflection)</div>
+              <p class="text-slate-700 text-xs">${escapeHtml(s.reflection)}</p>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function toggleSessionDetail(id) {
+      const detail = document.getElementById(`detail-${id}`);
+      const chevron = document.getElementById(`chevron-${id}`);
+      if (!detail) return;
+      const isHidden = detail.classList.contains('hidden');
+      detail.classList.toggle('hidden');
+      chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // Inline Reset Confirmation
+    function showResetConfirm() {
+      document.getElementById('btn-reset-init').classList.add('hidden');
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    }
+
+    function cancelResetConfirm() {
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+      document.getElementById('btn-reset-init').classList.remove('hidden');
+    }
+
+    function confirmResetMockData() {
+      localStorage.removeItem(STORAGE_KEY_SESSIONS);
+      localStorage.removeItem(STORAGE_KEY_COMMUNITY);
+      cancelResetConfirm();
+      renderCommunityStats();
+      renderProgressDashboard();
+      showToast('รีเซ็ตข้อมูลตัวอย่างกลับเป็นค่าเริ่มต้นเรียบร้อยแล้ว');
+    }
+
+    /******************************************************************
+     * 8. INITIALIZATION
+     ******************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCommunityStats();
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
